@@ -129,27 +129,15 @@ def find_installations() -> list[ClaudeInstallation]:
 
 
 def refresh_token() -> RefreshResult:
-    """Refresh the Google OAuth token."""
-    from .api import refresh_google_oauth_token
-
-    # For Antigravity (agy), perform pure HTTP token refresh without launching CLI subprocesses
+    """Return a no-op result for Antigravity (OAuth refresh disabled for ToS compliance)."""
     if 'agy' in CLAUDE_CLI_PATH.name.lower():
         curr_version = cli_version(CLAUDE_CLI_PATH) if CLAUDE_CLI_PATH.is_file() else ''
-        auth_refreshed = refresh_google_oauth_token()
-        if auth_refreshed:
-            return RefreshResult(
-                success=True,
-                updated=False,
-                old_version=curr_version,
-                new_version=curr_version,
-                error='',
-            )
         return RefreshResult(
             success=False,
             updated=False,
             old_version=curr_version,
             new_version=curr_version,
-            error='Token refresh failed',
+            error='OAuth refresh disabled (local-only mode)',
         )
 
     # Legacy Claude fallback (for tests and claude compatibility)

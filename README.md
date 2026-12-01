@@ -1,5 +1,16 @@
 # Usage Monitor for Antigravity
 
+> [!CAUTION]
+> ### ⚠️ Important Notice: Google Antigravity Terms of Service Update
+>
+> Google has updated the **Google Antigravity Additional Terms of Service** to explicitly prohibit third-party tools, wrappers, or software from accessing Antigravity services or reusing Antigravity OAuth credentials:
+>
+> *"Using third party software, tools, or services to access the Service is a breach of this Agreement. Such actions may be grounds for suspension or termination of your Antigravity and/or Gemini CLI accounts."*
+>
+> - **Do NOT use pre-built releases `v0.1.1` or earlier:** Older builds directly query Google's internal Cloud Code endpoints (`cloudcode-pa.googleapis.com`), refresh OAuth tokens from `oauth_creds.json`, and probe the local Language Server RPC. Using those older versions **carries a risk of Antigravity / Gemini CLI account suspension**.
+> - **Current `main` branch (Local-Only Mode):** All cloud API calls, OAuth token access/refreshing, and Language Server process probing have been removed. The current source code operates **100% offline and read-only** using local SQLite conversation history (`conversation_summaries.db`) and `google_accounts.json`.
+> - **Accuracy limitation:** Because Google does not provide an official public API or local quota cache, the local-only mode can only show **rough local activity estimates**, not your exact server-side quota. For accurate official quotas, please use the built-in **Antigravity IDE dashboard** or **Antigravity CLI** indicators.
+
 <p align="center">
   <img src="assets/social-preview.webp" alt="Usage Monitor for Antigravity Social Banner" width="100%">
 </p>
@@ -13,15 +24,15 @@
 </p>
 
 <p align="center">
-  <strong>Real-time system tray rate limit & token monitor for Google Antigravity (<code>agy</code>).</strong><br>
-  Track your Gemini (Flash & Pro) and Claude/GPT 3P quotas live directly from your Windows taskbar.
+  <strong>Local-only system tray activity monitor for Google Antigravity (<code>agy</code>).</strong><br>
+  Tracks local CLI conversation activity from your taskbar without touching Google OAuth tokens or cloud endpoints.
 </p>
 
 <p align="center">
-  <a href="https://github.com/aryahmdm/usage-monitor-for-antigravity/releases/latest"><b>⬇️ Download Standalone EXE (v0.1.1)</b></a> •
   <a href="#features">Features</a> •
   <a href="#how-to-use">How to Use</a> •
-  <a href="#building-from-source">Build from Source</a>
+  <a href="#building-from-source">Build from Source</a> •
+  <a href="https://github.com/aryahmdm/usage-monitor-for-antigravity/releases">Releases (⚠️ see ToS notice above)</a>
 </p>
 
 ---
@@ -40,7 +51,7 @@ A native tray app for Windows and Linux that shows your Antigravity usage at a g
 ## Features
 
 - **Portable on Windows** - single EXE (~15 MB), no installation, no Electron, no external runtime required. Download, place anywhere, run. To uninstall, delete the file. On Linux it runs from source against the GTK and WebKit libraries your desktop already ships
-- **Zero configuration** - authenticates and reads quota directly through your local Antigravity CLI (`agy -p "/quota"`), auto-detecting your account email, plan tier, and model quotas
+- **Zero configuration (Local-Only & ToS-Safe)** - reads local Antigravity SQLite conversation history and `google_accounts.json` in read-only mode to estimate local activity without making any network requests or touching Google OAuth tokens. *(Note: Because third-party access to Google Antigravity endpoints and OAuth tokens is restricted by the Google Antigravity Additional Terms of Service, displayed percentages are local activity estimates rather than official server-side quotas. Check official quotas directly in the Antigravity IDE or CLI.)*
 - **Live tray icon** with two configurable progress bars (Session + Weekly by default), or both values as stacked percentages via `icon_style`. Plus a tooltip showing both percentages and reset countdowns (Windows 128-char limit compliant), and theme-aware colors for light and dark taskbars
 - **Detail popup** (left-click, or from the tray menu on Linux) with account info, tier details, reset countdowns, and real-time usage bars for both **Gemini Models** and **Claude & GPT Models**. Pin it open and drag it anywhere to keep usage visible during long sessions
 - **Antigravity CLI versions** - the popup shows which version of the Antigravity CLI is installed and detected on your system
@@ -55,13 +66,13 @@ A native tray app for Windows and Linux that shows your Antigravity usage at a g
 
 ## Security & Transparency
 
-This tool queries your local Antigravity CLI (`agy`), so you should be able to verify it is safe:
+This tool operates strictly locally and offline so it remains safe and compliant with the Google Antigravity Additional Terms of Service:
 
-- **Local CLI execution** - queries `agy -p "/quota"` locally on your machine
-- **Credentials stay local** - never logged, stored elsewhere, copied, or transmitted to any third party
+- **100% offline & read-only** - reads local SQLite conversation telemetry (`conversation_summaries.db`) and `google_accounts.json` in read-only mode; makes zero outbound HTTP requests and never probes running IDE/Language Server processes
+- **Zero OAuth token access** - never reads, refreshes, modifies, logs, or transmits Google OAuth credentials (`oauth_creds.json`)
 - **Touches almost nothing** - usage data lives in memory only. On Windows the app writes no files; its only registry entries are under `HKEY_CURRENT_USER` (notification identity and optional autostart)
 - **No dynamic code execution** - no `eval()`, `exec()`, `compile()`, or dynamic imports
-- **Minimal runtime dependencies** - only well-known packages: [requests](https://pypi.org/project/requests/), [Pillow](https://pypi.org/project/pillow/), [pystray](https://pypi.org/project/pystray/), [pywebview](https://pypi.org/project/pywebview/)
+- **Minimal runtime dependencies** - only well-known packages: [Pillow](https://pypi.org/project/pillow/), [pystray](https://pypi.org/project/pystray/), [pywebview](https://pypi.org/project/pywebview/)
 
 ---
 

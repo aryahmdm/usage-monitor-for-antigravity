@@ -10,15 +10,17 @@ It runs on Windows and Linux.
 
 This application does **not** collect, store, or transmit any personal data.
 
-## Communication & Quota Retrieval
+## Communication & Activity Retrieval
 
-The application communicates with the local Antigravity CLI (`agy -p "/quota"`) and Antigravity endpoints to retrieve real-time quota and tier information for your account. No telemetry or analytics connections are made.
+This application operates **100% locally and offline** to comply with the Google Antigravity Additional Terms of Service:
 
-The server certificate is verified against the system certificate store, the same store your browser uses.
+- It makes **no outbound network requests** to Google Cloud Code, OAuth endpoints, or any third-party servers.
+- It reads local Antigravity CLI SQLite conversation history (`~/.gemini/antigravity-cli/conversation_summaries.db` and `conversations/*.db`) in **read-only mode** to estimate local activity.
+- It does not probe or inspect running Antigravity Language Server processes.
 
 ## Credentials
 
-The application uses your existing local Antigravity / Gemini CLI session. Quota queries are run locally against the Antigravity CLI. No credentials or passwords are ever logged, stored elsewhere, copied, or transmitted to any third party.
+The application **never reads, refreshes, modifies, logs, copies, or transmits** your Google OAuth access tokens or refresh tokens (`oauth_creds.json`). It only reads the active account email from `~/.gemini/google_accounts.json` locally for display and account-switch detection.
 
 ## Local Storage
 
